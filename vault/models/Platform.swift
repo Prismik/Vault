@@ -11,6 +11,7 @@ import SwiftData
 @Model final class Platform {
     var id: UUID = UUID()
     var name: String
+    weak var maker: Maker?
           
     @Relationship(deleteRule: .cascade, inverse: \Console.platform)
     var instances: [Console] = []

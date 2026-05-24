@@ -9,13 +9,23 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            HardwareVaultView()
+                .tabItem { Label("Hardware", systemImage: "cpu") }
+                .tag(0)
+            
+            SoftwareLibraryView()
+                .tabItem { Label("Software", systemImage: "opticaldisc") }
+                .tag(1)
+            
+            PeripheralsHubView()
+                .tabItem { Label("Peripherals", systemImage: "gamecontroller") }
+                .tag(2)
+            
+            MasterDirectoryView()
+                .tabItem { Label("Directory", systemImage: "folder.badge.gearshape") }
+                .tag(3)
         }
-        .padding()
     }
 }
 

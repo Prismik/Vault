@@ -8,8 +8,6 @@
 import Foundation
 import SwiftData
 
-
-
 @Model final class Game {
     var id: UUID = UUID()
     var title: String
