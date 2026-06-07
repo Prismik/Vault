@@ -10,8 +10,8 @@ import SwiftUI
 struct PeripheralsHubView: View {
     var body: some View {
         NavigationStack {
-            Text("Peripherals")
-                .navigationTitle("Peripherals")
+            Text(Strings.Main.peripheral.localized)
+                .navigationTitle(Strings.Main.peripheral.localized)
         }
     }
 }

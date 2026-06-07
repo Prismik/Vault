@@ -10,8 +10,8 @@ import SwiftUI
 struct SoftwareLibraryView: View {
     var body: some View {
         NavigationStack {
-            Text("Software")
-                .navigationTitle("Software")
+            Text(Strings.Main.software.localized)
+                .navigationTitle(Strings.Main.software.localized)
         }
     }
 }

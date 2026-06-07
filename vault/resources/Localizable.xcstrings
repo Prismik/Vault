@@ -1,0 +1,253 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "1.0.0" : {
+
+    },
+    "actions.add" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add"
+          }
+        }
+      }
+    },
+    "actions.cancel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "actions.delete" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "actions.edit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit"
+          }
+        }
+      }
+    },
+    "actions.save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "Add New Hardware" : {
+
+    },
+    "App Version" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Clear all" : {
+
+    },
+    "Clear all local data?" : {
+
+    },
+    "Console Nickname (e.g., Main Recapped Unit)" : {
+
+    },
+    "directory.dataManagement.clearAll" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear all"
+          }
+        }
+      }
+    },
+    "directory.dataManagement.footer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clearing your collection removes all local entries and chached art assets."
+          }
+        }
+      }
+    },
+    "directory.dataManagement.header" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data management"
+          }
+        }
+      }
+    },
+    "Edit" : {
+
+    },
+    "General Info" : {
+
+    },
+    "Hardware Details" : {
+
+    },
+    "Hardware Vault" : {
+
+    },
+    "main.modules.directory" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Directory"
+          }
+        }
+      }
+    },
+    "main.modules.hardware" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hardware"
+          }
+        }
+      }
+    },
+    "main.modules.peripheral" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peripherals"
+          }
+        }
+      }
+    },
+    "main.modules.software" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Software"
+          }
+        }
+      }
+    },
+    "Maker / Brand" : {
+
+    },
+    "Maker / Brand (e.g., Sega, Nintendo)" : {
+
+    },
+    "Manufacturer" : {
+
+    },
+    "Name" : {
+
+    },
+    "No Hardware Found" : {
+
+    },
+    "No physical units registered" : {
+
+    },
+    "None" : {
+
+    },
+    "OK" : {
+
+    },
+    "Platform" : {
+
+    },
+    "Platform / Model" : {
+
+    },
+    "Platform / Model (e.g., Game Gear, NES)" : {
+
+    },
+    "Region" : {
+
+    },
+    "Relationships" : {
+
+    },
+    "Save" : {
+
+    },
+    "Serial Number" : {
+
+    },
+    "Serial Number (Optional)" : {
+
+    },
+    "Serial: %@" : {
+
+    },
+    "Successfully cleared all local data" : {
+
+    },
+    "System Specifications" : {
+
+    },
+    "Tap the plus button to add your first console." : {
+
+    },
+    "This will permanently remove all saved consoles, games and perhipherals. This cannot be undone." : {
+
+    },
+    "Unique Identifiers" : {
+
+    },
+    "Vault" : {
+
+    },
+    "Your Physical Hardware Details" : {
+
+    }
+  },
+  "version" : "1.2"
+}

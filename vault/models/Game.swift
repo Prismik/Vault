@@ -10,15 +10,15 @@ import SwiftData
 
 @Model final class Game {
     var id: UUID = UUID()
-    var title: String
+    var name: String
     var condition: Completeness
     var purchasePrice: Double?
     
     weak var console: Console?
     weak var publisher: Publisher?
     
-    init(title: String, condition: Completeness, purchasePrice: Double? = nil, console: Console? = nil, publisher: Publisher? = nil) {
-        self.title = title
+    init(name: String, condition: Completeness, purchasePrice: Double? = nil, console: Console? = nil, publisher: Publisher? = nil) {
+        self.name = name
         self.condition = condition
         self.purchasePrice = purchasePrice
         self.console = console

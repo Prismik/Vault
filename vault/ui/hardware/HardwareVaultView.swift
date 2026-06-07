@@ -87,24 +87,12 @@ struct HardwareVaultView: View {
             .sheet(item: $activeSheet) { context in
                 switch context {
                 case .add:
-                    HardwareFormView(
-                        isPresented: Binding(
-                            get: { activeSheet != nil },
-                            set: { if !$0 { activeSheet = nil } }
-                        ),
-                        editConsole: nil
-                    )
-                    .presentationDetents([.large])
+                    GenericFormView<Console>(mode: .create)
+                        .presentationDetents([.large])
                     
                 case .edit(let console):
-                    HardwareFormView(
-                        isPresented: Binding(
-                            get: { activeSheet != nil },
-                            set: { if !$0 { activeSheet = nil } }
-                        ),
-                        editConsole: console
-                    )
-                    .presentationDetents([.large])
+                    GenericFormView<Console>(mode: .edit(console))
+                        .presentationDetents([.large])
                 }
             }
         }

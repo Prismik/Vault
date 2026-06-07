@@ -8,10 +8,12 @@
 import SwiftUI
 import SwiftData
 
+extension Notification.Name {
+    static let didEraseDatabase = Notification.Name("didEraseDatabase")
+}
+
 extension Schema {
     /// A single source of truth for all persistent model types in the app.
-    /// Add any future models here, and they will be automatically registered
-    /// and deleted during the clear operation.
     static let allModels: [any PersistentModel.Type] = [
         Console.self,
         Game.self,
@@ -29,15 +31,7 @@ extension Schema {
 
 @main
 struct VaultApp: App {
-    var container: ModelContainer = {
-        let schema = Schema.vault
-        let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-        do {
-            return try ModelContainer(for: schema, configurations: [configuration])
-        } catch {
-            fatalError("Unable to create ModelContainer: \(error)")
-        }
-    }()
+    private let storage = LocalStorage()
 
     init() {
         seedMakers()
@@ -46,13 +40,18 @@ struct VaultApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .onReceive(NotificationCenter.default.publisher(for: .didEraseDatabase)) { _ in
+                    // Re-seed default entries in the newly created database container
+                    seedMakers()
+                }
         }
-        .modelContainer(container)
+        .modelContainer(storage.container)
+        .environment(storage)
     }
-    
+
     @MainActor
     private func seedMakers() {
-        let context = container.mainContext
+        let context = ModelContext(storage.container)
         let descriptor = FetchDescriptor<Maker>()
         guard let existingCount = try? context.fetchCount(descriptor), existingCount == 0 else { return }
         let defaultMakers = ["Sega", "Nintendo", "Atari", "Sony", "Microsoft", "SNK"]
