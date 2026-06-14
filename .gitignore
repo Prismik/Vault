@@ -1,2 +1,49 @@
 .aider*
-vault.xcodeproj/project.xcworkspace/xcuserdata/fbp.xcuserdatad/UserInterfaceState.xcuserstate
+
+# ==========================================
+# Xcode User Settings & Workspace State
+# ==========================================
+userdata/
+xcuserdata/
+###.xcworkspace/xcuserdata/
+*.xcuserdatad
+*.xcscmblueprint
+
+# ==========================================
+# Build Artifacts & Derived Data
+# ==========================================
+build/
+DerivedData/
+*.DerivedData
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# ==========================================
+# Playgrounds & Diagnostic Logs
+# ==========================================
+timeline.xctimeline
+playground.xcworkspace
+*.log
+*.crash
+
+# ==========================================
+# Package Managers & Dependencies
+# ==========================================
+# Swift Package Manager (Uncomment if you want to exclude local build files)
+# .build/
+# .swiftpm/
+
+# CocoaPods (Keep the Podfile.lock, but optionally ignore the Pods directory)
+# Pods/
+
+# Carthage (Uncomment if you don't want to track compiled binaries)
+# Carthage/Build/
+
+# ==========================================
+# macOS System Files
+# ==========================================
+.DS_Store
+Files.localized
