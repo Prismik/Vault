@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "(%@)" : {
+
+    },
     "%@ %@" : {
       "localizations" : {
         "en" : {
@@ -10,6 +13,9 @@
           }
         }
       }
+    },
+    "%lld" : {
+
     },
     "1.0.0" : {
 
@@ -68,6 +74,15 @@
           }
         }
       }
+    },
+    "Add your first console!" : {
+
+    },
+    "Add your first game!" : {
+
+    },
+    "Add your first peripheral!" : {
+
     },
     "All Hardware" : {
 
@@ -224,7 +239,7 @@
     "OK" : {
 
     },
-    "Platform / Model (e.g., NES, Genesis)" : {
+    "Platform / Model" : {
 
     },
     "Platform Compatibility" : {
@@ -275,25 +290,10 @@
     "System Specifications" : {
 
     },
-    "Tap the plus button to add your first console." : {
-
-    },
-    "Tap the plus button to add your first game." : {
-
-    },
-    "Tap the plus button to add your first peripheral." : {
-
-    },
-    "Tap the plus button to start adding items you want!" : {
-
-    },
-    "Tap the plus button to start adding wanted games!" : {
-
-    },
     "This will permanently remove all saved consoles, games and perhipherals. This cannot be undone." : {
 
     },
-    "Try adjusting your search filters or selected platform." : {
+    "Track your progress, manage settings, and view recent activities below." : {
 
     },
     "Type" : {

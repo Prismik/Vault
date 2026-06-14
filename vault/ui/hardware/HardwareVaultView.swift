@@ -157,7 +157,7 @@ struct ConsoleRowView: View {
                 HStack(spacing: .spacing.small) {
                     Text(console.name)
                         .font(.body)
-                    
+
                     if console.isForSale {
                         Text("For Sale")
                             .font(.caption2)
@@ -180,4 +180,86 @@ struct ConsoleRowView: View {
         }
         .contentShape(Rectangle())
     }
+}
+
+struct NewMakerSectionView: View {
+    let maker: Maker
+    let platforms: [Platform] = [
+        Platform(name: "Game Boy"),
+        Platform(name: "N64"),
+        Platform(name: "Switch"),
+        Platform(name: "SNES"),
+        Platform(name: "NES")
+    ]
+    let consoles: [[Console]] = [
+        [
+            Console(name: "Main", region: .ntscU,  isForSale: false, status: .owned)
+        ],
+        [
+            Console(name: "Main", region: .ntscU, serialNumber: "NXTC-4819",  isForSale: false, status: .owned),
+            Console(name: "Spare", region: .ntscU, serialNumber: "BRHT-1281", isForSale: true, status: .owned),
+            Console(name: "Chipped", region: .ntscU,  isForSale: true, status: .owned)
+        ],
+        [
+            Console(name: "Red & Blue", region: .ntscU,  isForSale: false, status: .owned)
+        ],
+        [
+            Console(name: "Main", region: .ntscU,  isForSale: false, status: .owned),
+            Console(name: "Yellowed & chipped", region: .ntscU,  isForSale: true, status: .owned)
+        ],
+        [
+            Console(name: "Functional", region: .ntscU,  isForSale: false, status: .owned)
+        ]
+    ]
+    var body: some View {
+        List {
+            Section {
+                CardHeaderView(maker: maker)
+            }
+            .listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets())
+            
+            ForEach(platforms.indices, id: \.self) { id in
+                DisclosureGroup(content: {
+                        ForEach(consoles[id]) { console in
+                            ConsoleRowView(console: console)
+                        }
+                    }, label: {
+                        PlatformView(platform: platforms[id])
+                    }
+                )
+            }
+        }
+    }
+}
+
+struct CardHeaderView: View {
+    let maker: Maker
+
+    var body: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(maker.name)
+                    .font(.title2)
+                    .bold()
+                    .foregroundColor(.white)
+                
+                Text("Track your progress, manage settings, and view recent activities below.")
+                    .font(.subheadline)
+                    .foregroundColor(.white.opacity(0.8))
+            }
+            CountIndicator(count: 8)
+        }
+        .padding([.all], .spacing.large)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            LinearGradient(colors: [.blue, .purple], startPoint: .topLeading, endPoint: .bottomTrailing)
+        )
+        .cornerRadius(12)
+    }
+}
+
+#Preview {
+    @Previewable @State var activeSheet: HardwareSheetContext? = nil
+    NewMakerSectionView(maker: Maker(name: "Nintendo"))
 }

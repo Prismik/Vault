@@ -28,9 +28,31 @@ struct ConsoleFormFieldsView: View {
     // Query available makers from SwiftData
     @Query(sort: \Maker.name) private var makers: [Maker]
     
+    // Query available platforms for suggestions
+    @Query(sort: \Platform.name) private var allPlatforms: [Platform]
+    
     // Local state to draft the platform/model name without triggering database writes on every keystroke
     @State private var platformName: String = ""
     @FocusState private var isPlatformFocused: Bool
+    
+    /// Platforms that match the current input for suggestions
+    private var suggestedPlatforms: [Platform] {
+        let cleanName = platformName.trimmingCharacters(in: .whitespacesAndNewlines)
+        if cleanName.isEmpty { return [] }
+        
+        let filtered = allPlatforms.filter { platform in
+            platform.name.localizedCaseInsensitiveContains(cleanName) &&
+            platform.name.localizedCaseInsensitiveCompare(cleanName) != .orderedSame
+        }
+        
+        // If a maker is selected, prioritize or filter by that maker
+        if let maker = console.maker {
+            let makerPlatforms = filtered.filter { $0.maker?.id == maker.id }
+            return makerPlatforms.isEmpty ? filtered : makerPlatforms
+        }
+        
+        return filtered
+    }
     
     /// Resolves the entered text into an existing Platform, or prepares a new one if it doesn't exist yet.
     private func updatePlatform() {
@@ -39,14 +61,17 @@ struct ConsoleFormFieldsView: View {
             console.platform = nil
         } else {
             // Try to find an existing platform with this name
-            let descriptor = FetchDescriptor<Platform>()
-            let allPlatforms = (try? modelContext.fetch(descriptor)) ?? []
             let matchedPlatform = allPlatforms.first {
                 $0.name.localizedCaseInsensitiveCompare(cleanName) == .orderedSame
             }
             
             if let existing = matchedPlatform {
                 console.platform = existing
+                
+                // If we found an existing platform and it has a maker, update the console's maker if it's nil
+                if console.maker == nil, let platformMaker = existing.maker {
+                    console.maker = platformMaker
+                }
             } else {
                 // Create a new platform and link it.
                 // SwiftData automatically inserts newPlatform into the modelContext when console is saved.
@@ -84,18 +109,41 @@ struct ConsoleFormFieldsView: View {
                 .pickerStyle(.navigationLink)
                 
                 // Text field bound to local State instead of direct SwiftData mutation
-                TextField("Platform / Model (e.g., NES, Genesis)", text: $platformName)
-                    .autocorrectionDisabled()
-                    .focused($isPlatformFocused)
-                    .onSubmit {
-                        updatePlatform()
+                Picker("Platform / Model", selection: $console.platform) {
+                    Text("None").tag(nil as Platform?)
+                    ForEach(allPlatforms.filter({ $0.maker == $console.maker.wrappedValue })) { platform in
+                        PlatformView(platform: platform)
                     }
-                    .onChange(of: isPlatformFocused) { _, isFocused in
-                        // Update relationship when editing ends (focus lost)
-                        if !isFocused {
-                            updatePlatform()
+                }
+                .pickerStyle(.navigationLink)
+
+                if isPlatformFocused && !suggestedPlatforms.isEmpty {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack {
+                            ForEach(suggestedPlatforms) { platform in
+                                Button {
+                                    platformName = platform.name
+                                    updatePlatform()
+                                    isPlatformFocused = false
+                                } label: {
+                                    HStack(spacing: 4) {
+                                        Text(platform.name)
+                                        if let makerName = platform.maker?.name {
+                                            Text("(\(makerName))")
+                                                .font(.caption)
+                                                .foregroundStyle(.secondary)
+                                        }
+                                    }
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 6)
+                                    .background(Capsule().fill(Color.accentColor.opacity(0.1)))
+                                }
+                                .buttonStyle(.plain)
+                            }
                         }
+                        .padding(.vertical, 4)
                     }
+                }
             }
             
             // Section 2: Region Selection

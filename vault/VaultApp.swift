@@ -42,7 +42,7 @@ struct VaultApp: App {
             ContentView()
                 .onReceive(NotificationCenter.default.publisher(for: .didEraseDatabase)) { _ in
                     // Re-seed default entries in the newly created database container
-                    seedMakers()
+                    DatabaseSeeder.seed(context: ModelContext(storage.container))
                 }
         }
         .modelContainer(storage.container)
@@ -51,13 +51,6 @@ struct VaultApp: App {
 
     @MainActor
     private func seedMakers() {
-        let context = ModelContext(storage.container)
-        let descriptor = FetchDescriptor<Maker>()
-        guard let existingCount = try? context.fetchCount(descriptor), existingCount == 0 else { return }
-        let defaultMakers = ["Sega", "Nintendo", "Atari", "Sony", "Microsoft", "SNK"]
-        for makerName in defaultMakers {
-            context.insert(Maker(name: makerName))
-        }
-        try? context.save()
+        DatabaseSeeder.seed(context: ModelContext(storage.container))
     }
 }
