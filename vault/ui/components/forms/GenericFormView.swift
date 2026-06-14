@@ -11,7 +11,7 @@ import SwiftUI
 struct GenericFormView<T: FormEntity>: View {
     /// The mode of the form.
     enum Mode {
-        case create
+        case create(T? = nil)
         case edit(T)
     }
 
@@ -26,9 +26,9 @@ struct GenericFormView<T: FormEntity>: View {
     init(mode: Mode) {
         self.mode = mode
         switch mode {
-        case .create:
-            // Generates a clean empty model instance on-demand
-            self._entity = State(wrappedValue: T.createDefault())
+        case .create(let customDefault):
+            // Generates a clean empty model instance on-demand, or uses a pre-populated one
+            self._entity = State(wrappedValue: customDefault ?? T.createDefault())
         case .edit(let existing):
             self._entity = State(wrappedValue: existing)
         }

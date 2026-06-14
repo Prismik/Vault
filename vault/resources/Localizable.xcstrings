@@ -69,7 +69,7 @@
         }
       }
     },
-    "Add New Hardware" : {
+    "All Hardware" : {
 
     },
     "App Version" : {
@@ -84,7 +84,22 @@
     "Clear all local data?" : {
 
     },
-    "Console Nickname (e.g., Main Recapped Unit)" : {
+    "Collection Status" : {
+
+    },
+    "Color Variant" : {
+
+    },
+    "Condition" : {
+
+    },
+    "Condition: %@" : {
+
+    },
+    "Console" : {
+
+    },
+    "Details" : {
 
     },
     "directory.dataManagement.clearAll" : {
@@ -123,13 +138,22 @@
     "Edit" : {
 
     },
+    "Filter games..." : {
+
+    },
+    "For Sale" : {
+
+    },
     "General Info" : {
 
     },
-    "Hardware Details" : {
+    "Hardware Vault" : {
 
     },
-    "Hardware Vault" : {
+    "Hardware Wishlist" : {
+
+    },
+    "Listing Status" : {
 
     },
     "main.modules.directory" : {
@@ -176,22 +200,22 @@
         }
       }
     },
-    "Maker / Brand" : {
-
-    },
-    "Maker / Brand (e.g., Sega, Nintendo)" : {
-
-    },
     "Manufacturer" : {
 
     },
     "Name" : {
 
     },
+    "No Games Found" : {
+
+    },
     "No Hardware Found" : {
 
     },
-    "No physical units registered" : {
+    "No Peripherals Found" : {
+
+    },
+    "No Results for \"%@\"" : {
 
     },
     "None" : {
@@ -200,13 +224,25 @@
     "OK" : {
 
     },
-    "Platform" : {
+    "Platform / Model (e.g., NES, Genesis)" : {
 
     },
-    "Platform / Model" : {
+    "Platform Compatibility" : {
 
     },
-    "Platform / Model (e.g., Game Gear, NES)" : {
+    "Platform: %@" : {
+
+    },
+    "Price: %@" : {
+
+    },
+    "Publisher" : {
+
+    },
+    "Publisher: %@" : {
+
+    },
+    "Purchase Price" : {
 
     },
     "Region" : {
@@ -215,16 +251,22 @@
     "Relationships" : {
 
     },
-    "Save" : {
-
-    },
     "Serial Number" : {
 
     },
-    "Serial Number (Optional)" : {
+    "Serial: %@" : {
 
     },
-    "Serial: %@" : {
+    "Software Library" : {
+
+    },
+    "Software Wishlist" : {
+
+    },
+    "Status" : {
+
+    },
+    "Status Filter" : {
 
     },
     "Successfully cleared all local data" : {
@@ -236,7 +278,28 @@
     "Tap the plus button to add your first console." : {
 
     },
+    "Tap the plus button to add your first game." : {
+
+    },
+    "Tap the plus button to add your first peripheral." : {
+
+    },
+    "Tap the plus button to start adding items you want!" : {
+
+    },
+    "Tap the plus button to start adding wanted games!" : {
+
+    },
     "This will permanently remove all saved consoles, games and perhipherals. This cannot be undone." : {
+
+    },
+    "Try adjusting your search filters or selected platform." : {
+
+    },
+    "Type" : {
+
+    },
+    "Type: %@" : {
 
     },
     "Unique Identifiers" : {
@@ -245,7 +308,7 @@
     "Vault" : {
 
     },
-    "Your Physical Hardware Details" : {
+    "Your Wishlist is Empty" : {
 
     }
   },

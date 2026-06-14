@@ -13,6 +13,7 @@ enum Images {
     case controller
     case folderGear
     case trash
+    case pencil
 
     enum Source {
         case system(String)
@@ -26,6 +27,7 @@ enum Images {
         case .controller: return .system("gamecontroller")
         case .folderGear: return .system("folder.badge.gearshape")
         case .trash: return .system("trash")
+        case .pencil: return .system("pencil")
         }
     }
 }
